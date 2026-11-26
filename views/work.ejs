@@ -1,0 +1,64 @@
+<%- include('partials/head', { title: work.title }) %>
+
+<p><a href="/subjects/<%= work.subject_id %>">&larr; <%= work.subject %></a></p>
+<h1><%= work.title %></h1>
+
+<table class="facts">
+  <tr><th>Veids</th><td><%= TYPES[work.type] %></td></tr>
+  <tr><th>Datums</th><td><%= fmtDate(work.due_date) %></td></tr>
+  <tr><th>Statuss</th><td><%= work.done ? 'izdarīts' : 'vēl jāizdara' %></td></tr>
+</table>
+
+<div class="actions">
+  <form method="post" action="/works/<%= work.id %>/done">
+    <button class="btn"><%= work.done ? 'Atzīmēt kā neizdarītu' : 'Atzīmēt kā izdarītu' %></button>
+  </form>
+  <a class="btn" href="/works/<%= work.id %>/edit">Labot</a>
+  <form method="post" action="/works/<%= work.id %>/delete" onsubmit="return confirm('Dzēst darbu un tā atzīmes?')">
+    <button class="btn danger">Dzēst</button>
+  </form>
+</div>
+
+<h2>Atzīmes</h2>
+<% if (grades.length === 0) { %>
+  <p class="muted">Vēl nav atzīmes.</p>
+<% } else { %>
+  <table class="grades">
+    <tr><th>Datums</th><th class="num">Atzīme</th><th>Piezīme</th><th></th></tr>
+    <% grades.forEach((g, i) => { %>
+      <tr class="<%= i === 0 ? 'current' : 'old' %>">
+        <td><%= fmtDate(g.graded_on) %></td>
+        <td class="num"><%= g.value %></td>
+        <td><%= g.note || '' %><% if (i === 0 && grades.length > 1) { %> <span class="tag">skaitās</span><% } %></td>
+        <td class="row-actions">
+          <a href="/grades/<%= g.id %>/edit">labot</a>
+          <form method="post" action="/grades/<%= g.id %>/delete" onsubmit="return confirm('Dzēst atzīmi?')">
+            <button class="link danger">dzēst</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+  <% if (grades.length > 1) { %>
+    <p class="muted small">Vidējā atzīmē skaitās tikai jaunākā atzīme (labojums aizstāj iepriekšējo).</p>
+  <% } %>
+<% } %>
+
+<h3><%= grades.length ? 'Pievienot labojumu' : 'Pievienot atzīmi' %></h3>
+<form method="post" action="/works/<%= work.id %>/grades" class="form inline">
+  <label>Atzīme
+    <input name="value" type="number" min="1" max="10" step="1" value="<%= values.value || '' %>" required>
+    <% if (errors.value) { %><span class="error"><%= errors.value %></span><% } %>
+  </label>
+  <label>Datums
+    <input name="graded_on" type="date" value="<%= values.graded_on || '' %>" required>
+    <% if (errors.graded_on) { %><span class="error"><%= errors.graded_on %></span><% } %>
+  </label>
+  <label>Piezīme
+    <input name="note" value="<%= values.note || '' %>" maxlength="200">
+    <% if (errors.note) { %><span class="error"><%= errors.note %></span><% } %>
+  </label>
+  <button class="btn main">Pievienot</button>
+</form>
+
+<%- include('partials/foot') %>

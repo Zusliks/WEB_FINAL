@@ -1,0 +1,165 @@
+:root {
+  --bg: #f4f6f8;
+  --paper: #ffffff;
+  --ink: #1f2430;
+  --muted: #687080;
+  --line: #d9dee5;
+  --pen: #2457c5;
+  --red: #c62f2f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--pen); }
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+.top nav { display: flex; gap: 16px; }
+.top nav a { text-decoration: none; font-weight: 600; }
+
+main {
+  max-width: 820px;
+  margin: 24px auto;
+  padding: 0 16px 48px;
+}
+
+h1 { font-size: 1.8rem; margin: 8px 0 4px; }
+h2 { font-size: 1.25rem; margin: 32px 0 10px; }
+h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+th { font-size: 0.875rem; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+.num { text-align: right; white-space: nowrap; }
+tr.done td { color: var(--muted); }
+
+table.facts { width: auto; min-width: 280px; }
+table.facts th { width: 90px; }
+
+/* bold = counts */
+.grades tr.current td.num { font-weight: 700; font-size: 1.1rem; }
+.grades tr.old td { color: var(--muted); }
+.row-actions { white-space: nowrap; text-align: right; }
+.row-actions form { display: inline; margin-left: 8px; }
+
+/* home list */
+.due {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.due li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.due li:last-child { border-bottom: 0; }
+.due .date { font-variant-numeric: tabular-nums; min-width: 90px; }
+.due a { font-weight: 600; }
+.due form { margin-left: auto; }
+.due li.overdue { border-left: 4px solid var(--red); }
+.due li.overdue .date { color: var(--red); font-weight: 600; }
+
+.tag {
+  font-size: 0.75rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #fbe4e4;
+  color: var(--red);
+}
+.grades .tag { background: #e3ebfb; color: var(--pen); }
+
+.btn {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--ink); }
+.btn.main { background: var(--pen); border-color: var(--pen); color: #fff; }
+.btn.danger { color: var(--red); }
+.btn.danger:hover { border-color: var(--red); }
+.btn.small { padding: 3px 10px; font-size: 0.875rem; }
+
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--pen);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link.danger { color: var(--red); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; }
+.actions form { margin: 0; }
+
+.form { display: grid; gap: 14px; max-width: 460px; }
+.form label { display: grid; gap: 4px; font-weight: 600; }
+.form input, .form select {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+  background: var(--paper);
+}
+.form.inline { grid-template-columns: 90px 160px 1fr auto; align-items: start; max-width: none; }
+.form.inline button { margin-top: 28px; }
+.error { color: var(--red); font-weight: 400; font-size: 0.875rem; }
+.error-box {
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #fbe4e4;
+  color: var(--red);
+}
+
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.5rem; }
+  .form.inline { grid-template-columns: 1fr 1fr; }
+  .form.inline label:nth-of-type(3), .form.inline button { grid-column: 1 / -1; }
+  .form.inline button { margin-top: 0; }
+  th, td { padding: 8px; }
+}

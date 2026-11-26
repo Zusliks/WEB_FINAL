@@ -1,0 +1,27 @@
+<%- include('partials/head', { title: 'Labot atzīmi' }) %>
+
+<h1>Labot atzīmi</h1>
+
+<form method="post" action="/grades/<%= grade.id %>/edit" class="form">
+  <label>Atzīme
+    <input name="value" type="number" min="1" max="10" step="1" value="<%= values.value %>" required>
+    <% if (errors.value) { %><span class="error"><%= errors.value %></span><% } %>
+  </label>
+
+  <label>Datums
+    <input name="graded_on" type="date" value="<%= values.graded_on %>" required>
+    <% if (errors.graded_on) { %><span class="error"><%= errors.graded_on %></span><% } %>
+  </label>
+
+  <label>Piezīme
+    <input name="note" value="<%= values.note || '' %>" maxlength="200">
+    <% if (errors.note) { %><span class="error"><%= errors.note %></span><% } %>
+  </label>
+
+  <div class="actions">
+    <button class="btn main">Saglabāt</button>
+    <a class="btn" href="/works/<%= grade.work_id %>">Atcelt</a>
+  </div>
+</form>
+
+<%- include('partials/foot') %>

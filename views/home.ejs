@@ -1,0 +1,39 @@
+<%- include('partials/head') %>
+
+<h2>Jāizdara</h2>
+<% if (due.length === 0) { %>
+  <p class="muted">Tuvākajās 2 nedēļās nekas nav jānodod.</p>
+<% } else { %>
+  <ul class="due">
+    <% for (const w of due) { %>
+      <li class="<%= w.overdue ? 'overdue' : '' %>">
+        <span class="date"><%= fmtDate(w.due_date) %></span>
+        <a href="/works/<%= w.id %>"><%= w.title %></a>
+        <span class="muted"><%= w.subject %>, <%= TYPES[w.type].toLowerCase() %></span>
+        <% if (w.overdue) { %><span class="tag">nokavēts</span><% } %>
+        <form method="post" action="/works/<%= w.id %>/done">
+          <input type="hidden" name="from" value="home">
+          <button class="btn small">Izdarīts</button>
+        </form>
+      </li>
+    <% } %>
+  </ul>
+<% } %>
+
+<h2>Priekšmeti</h2>
+<% if (subjects.length === 0) { %>
+  <p class="muted">Vēl nav neviena priekšmeta. <a href="/subjects/new">Pievieno pirmo</a>.</p>
+<% } else { %>
+  <table class="subjects">
+    <tr><th>Priekšmets</th><th>Skolotājs</th><th class="num">Vidējā</th></tr>
+    <% for (const s of subjects) { %>
+      <tr>
+        <td><a href="/subjects/<%= s.id %>"><%= s.name %></a></td>
+        <td class="muted"><%= s.teacher || '' %></td>
+        <td class="num"><%= s.avg ?? '–' %></td>
+      </tr>
+    <% } %>
+  </table>
+<% } %>
+
+<%- include('partials/foot') %>

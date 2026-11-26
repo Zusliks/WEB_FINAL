@@ -1,0 +1,22 @@
+<%- include('partials/head', { title: id ? 'Labot priekšmetu' : 'Jauns priekšmets' }) %>
+
+<h1><%= id ? 'Labot priekšmetu' : 'Jauns priekšmets' %></h1>
+
+<form method="post" action="<%= id ? `/subjects/${id}/edit` : '/subjects' %>" class="form">
+  <label>Nosaukums
+    <input name="name" value="<%= values.name || '' %>" maxlength="50" required autofocus>
+    <% if (errors.name) { %><span class="error"><%= errors.name %></span><% } %>
+  </label>
+
+  <label>Skolotājs
+    <input name="teacher" value="<%= values.teacher || '' %>" maxlength="50">
+    <% if (errors.teacher) { %><span class="error"><%= errors.teacher %></span><% } %>
+  </label>
+
+  <div class="actions">
+    <button class="btn main">Saglabāt</button>
+    <a class="btn" href="<%= id ? `/subjects/${id}` : '/' %>">Atcelt</a>
+  </div>
+</form>
+
+<%- include('partials/foot') %>

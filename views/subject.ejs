@@ -1,0 +1,37 @@
+<%- include('partials/head', { title: subject.name }) %>
+
+<h1><%= subject.name %></h1>
+<p class="muted">Skolotājs: <%= subject.teacher || 'nav norādīts' %></p>
+<p>Vidējā atzīme: <strong><%= subject.avg ?? '–' %></strong></p>
+
+<% if (msg === 'has-works') { %>
+  <% const n = works.length %>
+  <p class="error-box">Nevar dzēst: priekšmetam vēl ir <%= n %> <%= n % 10 === 1 && n % 100 !== 11 ? 'darbs' : 'darbi' %>. Vispirms izdzēs tos.</p>
+<% } %>
+
+<div class="actions">
+  <a class="btn" href="/subjects/<%= subject.id %>/edit">Labot</a>
+  <form method="post" action="/subjects/<%= subject.id %>/delete" onsubmit="return confirm('Dzēst priekšmetu?')">
+    <button class="btn danger">Dzēst</button>
+  </form>
+</div>
+
+<h2>Darbi</h2>
+<p><a href="/works/new?subject=<%= subject.id %>">+ Pievienot darbu</a></p>
+<% if (works.length === 0) { %>
+  <p class="muted">Šim priekšmetam vēl nav darbu.</p>
+<% } else { %>
+  <table>
+    <tr><th>Datums</th><th>Darbs</th><th>Veids</th><th class="num">Atzīme</th></tr>
+    <% for (const w of works) { %>
+      <tr class="<%= w.done ? 'done' : '' %>">
+        <td><%= fmtDate(w.due_date) %></td>
+        <td><a href="/works/<%= w.id %>"><%= w.title %></a></td>
+        <td class="muted"><%= TYPES[w.type] %></td>
+        <td class="num"><%= w.grade ?? '' %></td>
+      </tr>
+    <% } %>
+  </table>
+<% } %>
+
+<%- include('partials/foot') %>

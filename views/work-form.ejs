@@ -1,0 +1,45 @@
+<%- include('partials/head', { title: id ? 'Labot darbu' : 'Jauns darbs' }) %>
+
+<h1><%= id ? 'Labot darbu' : 'Jauns darbs' %></h1>
+
+<% if (subjects.length === 0) { %>
+  <p>Vispirms <a href="/subjects/new">pievieno priekšmetu</a>.</p>
+<% } else { %>
+<form method="post" action="<%= id ? `/works/${id}/edit` : '/works' %>" class="form">
+  <label>Priekšmets
+    <select name="subject_id">
+      <option value="">izvēlies...</option>
+      <% for (const s of subjects) { %>
+        <option value="<%= s.id %>" <%= s.id === values.subject_id ? 'selected' : '' %>><%= s.name %></option>
+      <% } %>
+    </select>
+    <% if (errors.subject_id) { %><span class="error"><%= errors.subject_id %></span><% } %>
+  </label>
+
+  <label>Nosaukums
+    <input name="title" value="<%= values.title || '' %>" maxlength="100" required>
+    <% if (errors.title) { %><span class="error"><%= errors.title %></span><% } %>
+  </label>
+
+  <label>Veids
+    <select name="type">
+      <% for (const [key, name] of Object.entries(TYPES)) { %>
+        <option value="<%= key %>" <%= key === values.type ? 'selected' : '' %>><%= name %></option>
+      <% } %>
+    </select>
+    <% if (errors.type) { %><span class="error"><%= errors.type %></span><% } %>
+  </label>
+
+  <label>Nodošanas / rakstīšanas datums
+    <input type="date" name="due_date" value="<%= values.due_date || '' %>" required>
+    <% if (errors.due_date) { %><span class="error"><%= errors.due_date %></span><% } %>
+  </label>
+
+  <div class="actions">
+    <button class="btn main">Saglabāt</button>
+    <a class="btn" href="<%= id ? `/works/${id}` : '/' %>">Atcelt</a>
+  </div>
+</form>
+<% } %>
+
+<%- include('partials/foot') %>
